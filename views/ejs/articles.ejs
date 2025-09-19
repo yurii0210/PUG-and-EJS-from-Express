@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/articles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Головна</a>
+            <a href="/users" class="<%= currentPath === '/users' ? 'active' : '' %>">Користувачі</a>
+            <a href="/articles" class="<%= currentPath === '/articles' ? 'active' : '' %>">Статті</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Список статей</h1>
+        <div class="articles-list">
+            <% articles.forEach(function(article) { %>
+                <article class="article-card">
+                    <img src="<%= article.image %>" alt="<%= article.title %>">
+                    <div class="article-content">
+                        <h2><%= article.title %></h2>
+                        <div class="meta">
+                            <span class="author">Автор: <%= article.author %></span>
+                            <span class="date"><%= article.date %></span>
+                            <span class="category"><%= article.category %></span>
+                        </div>
+                        <p><%= article.content %></p>
+                        <div class="tags">
+                            <% article.tags.forEach(function(tag) { %>
+                                <span class="tag"><%= tag %></span>
+                            <% }); %>
+                        </div>
+                        <a href="/articles/<%= article.id %>" class="btn">Читати далі</a>
+                    </div>
+                </article>
+            <% }); %>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 Template Engines Server</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+extends layout
+
+block content
+    h1 Список користувачів
+    .users-grid
+        each user in users
+            .user-card
+                img(src=user.avatar, alt=user.name)
+                h2= user.name
+                p= user.position
+                p.email= user.email
+                a.btn(href=`/users/${user.id}`) Детальніше

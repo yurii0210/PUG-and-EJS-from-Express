@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/articles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Головна</a>
+            <a href="/users" class="<%= currentPath === '/users' ? 'active' : '' %>">Користувачі</a>
+            <a href="/articles" class="<%= currentPath === '/articles' ? 'active' : '' %>">Статті</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <a href="/articles" class="back-btn">← Назад до списку</a>
+        
+        <article class="article-full">
+            <img src="<%= article.image %>" alt="<%= article.title %>">
+            <div class="article-header">
+                <h1><%= article.title %></h1>
+                <div class="meta">
+                    <span class="author">Автор: <%= article.author %></span>
+                    <span class="date"><%= article.date %></span>
+                    <span class="category"><%= article.category %></span>
+                </div>
+            </div>
+            
+            <div class="article-content">
+                <p><%= article.content %></p>
+                <p>Це повний текст статті. Тут може бути багато цікавого контенту...</p>
+            </div>
+            
+            <div class="tags">
+                <% article.tags.forEach(function(tag) { %>
+                    <span class="tag"><%= tag %></span>
+                <% }); %>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <p>© 2025 Template Engines Server</p>
+    </footer>
+</body>
+</html>

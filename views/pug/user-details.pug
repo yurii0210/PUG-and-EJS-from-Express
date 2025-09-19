@@ -1,0 +1,15 @@
+extends layout
+
+block content
+    .user-details
+        a.back-btn(href="/users") ← Назад до списку
+        .user-profile
+            img(src=user.avatar, alt=user.name)
+            .user-info
+                h1= user.name
+                p.position= user.position
+                p.age Вік: #{user.age} років
+                p.email Email: #{user.email}
+                .bio
+                    h3 Про себе:
+                    p= user.bio
