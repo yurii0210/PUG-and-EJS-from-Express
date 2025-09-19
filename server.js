@@ -3,20 +3,10 @@ const path = require('path');
 const app = express();
 const port = 3001;
 
-// --- Шляхи до шаблонів ---
-const pugViews = path.join(__dirname, 'views/pug');
-const ejsViews = path.join(__dirname, 'views/ejs');
-
 // --- Налаштування рушіїв ---
-// Підключаємо Pug
+// Прибираємо app.set('view engine', 'pug');
 app.engine('pug', require('pug').__express);
-
-// Підключаємо EJS і вказуємо, що він буде обробляти файли з розширенням .ejs
 app.engine('ejs', require('ejs').renderFile);
-
-// --- Вказуємо Express, де шукати файли шаблонів ---
-// Оскільки Pug і EJS знаходяться в окремих підкаталогах,
-// ми вкажемо Express шукати в кореневій папці 'views'
 app.set('views', path.join(__dirname, 'views'));
 
 // --- Статичні файли ---
@@ -37,65 +27,44 @@ const articlesData = [
 
 // --- Головна сторінка ---
 app.get('/', (req, res) => {
-    res.send(`
-        <!DOCTYPE html>
-        <html>
-        <head>
-            <title>Головна сторінка</title>
-            <link rel="stylesheet" href="/css/style.css">
-        </head>
-        <body>
-            <div class="container">
-                <h1>Ласкаво просимо!</h1>
-                <div class="navigation">
-                    <a href="/users" class="btn">Користувачі (PUG)</a>
-                    <a href="/articles" class="btn">Статті (EJS)</a>
-                </div>
-            </div>
-        </body>
-        </html>
-    `);
+    res.render('pug/home.pug', { // Важливо: вказуємо розширення .pug
+        title: 'Головна сторінка - Template Engines Demo',
+        usersCount: usersData.length,
+        articlesCount: articlesData.length,
+        currentPath: '/'
+    });
 });
 
-// --- Маршрути для користувачів (PUG) ---
+// --- Користувачі (Pug) ---
 app.get('/users', (req, res) => {
-    // Просто вказуємо назву файлу (Express шукає його в папці views)
     res.render('pug/users.pug', { title: 'Список користувачів', users: usersData, currentPath: '/users' });
 });
 
 app.get('/users/:userId', (req, res) => {
-    const userId = parseInt(req.params.userId);
-    const user = usersData.find(u => u.id === userId);
+    const user = usersData.find(u => u.id === parseInt(req.params.userId));
     if (!user) return res.status(404).send('Користувача не знайдено');
-    // Вказуємо шлях до Pug-файлу
     res.render('pug/user-details.pug', { title: `Користувач: ${user.name}`, user, currentPath: '/users' });
 });
 
-// --- Маршрути для статей (EJS) ---
+// --- Статті (EJS) ---
 app.get('/articles', (req, res) => {
     res.render('ejs/articles.ejs', { title: 'Список статей', articles: articlesData, currentPath: '/articles' });
 });
 
 app.get('/articles/:articleId', (req, res) => {
-    const articleId = parseInt(req.params.articleId);
-    const article = articlesData.find(a => a.id === articleId);
+    const article = articlesData.find(a => a.id === parseInt(req.params.articleId));
     if (!article) return res.status(404).send('Статтю не знайдено');
-    
-    // Використовуємо res.render() для EJS
     res.render('ejs/article-details.ejs', { title: article.title, article, currentPath: '/articles' });
 });
 
-// --- Обробка 404 та 500 ---
-app.use((req, res) => {
-    res.status(404).send('Сторінку не знайдено');
-});
+// --- Обробка 404 ---
+app.use((req, res) => res.status(404).send('Сторінку не знайдено'));
 
+// --- Обробка 500 ---
 app.use((err, req, res, next) => {
     console.error(err.stack);
     res.status(500).send('Щось пішло не так!');
 });
 
 // --- Запуск сервера ---
-app.listen(port, () => {
-    console.log(`Сервер запущено на http://localhost:${port}`);
-});
+app.listen(port, () => console.log(`Сервер запущено на http://localhost:${port}`));
