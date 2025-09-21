@@ -1,15 +1,15 @@
 .users-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 2rem;
     margin-top: 2rem;
 }
 
 .user-card {
-    background: white;
+    background-color: var(--card-bg);
     padding: 1.5rem;
     border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 10px var(--shadow);
     text-align: center;
     transition: transform 0.3s;
 }
@@ -24,15 +24,16 @@
     border-radius: 50%;
     object-fit: cover;
     margin-bottom: 1rem;
+    border: 3px solid var(--primary-color);
 }
 
 .user-card h2 {
-    color: #333;
+    color: var(--text-color);
     margin-bottom: 0.5rem;
 }
 
 .user-card .email {
-    color: #666;
+    color: var(--secondary-color);
     font-size: 0.9rem;
 }
 
@@ -42,10 +43,10 @@
 }
 
 .user-profile {
-    background: white;
+    background-color: var(--card-bg);
     padding: 2rem;
     border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 10px var(--shadow);
     display: flex;
     gap: 2rem;
     align-items: flex-start;
@@ -56,32 +57,33 @@
     height: 200px;
     border-radius: 50%;
     object-fit: cover;
+    border: 5px solid var(--primary-color);
 }
 
 .user-info h1 {
-    color: #333;
+    color: var(--text-color);
     margin-bottom: 1rem;
 }
 
 .position {
-    color: #667eea;
+    color: var(--primary-color);
     font-size: 1.2rem;
     font-weight: bold;
     margin-bottom: 0.5rem;
 }
 
 .age, .email {
-    color: #666;
+    color: var(--secondary-color);
     margin-bottom: 0.5rem;
 }
 
 .bio {
     margin-top: 1rem;
     padding-top: 1rem;
-    border-top: 1px solid #eee;
+    border-top: 1px solid var(--secondary-color);
 }
 
 .bio h3 {
-    color: #333;
+    color: var(--text-color);
     margin-bottom: 0.5rem;
 }

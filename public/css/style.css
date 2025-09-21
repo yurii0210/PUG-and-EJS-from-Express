@@ -1,22 +1,101 @@
-/* Hero Section */
+/* --- Загальні стилі та змінні для тем --- */
+:root {
+    --bg-color: #f4f7f6;
+    --text-color: #333;
+    --primary-color: #007BFF;
+    --secondary-color: #6c757d;
+    --card-bg: #ffffff;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --hero-bg-start: #667eea;
+    --hero-bg-end: #764ba2;
+    --cta-bg-start: #f093fb;
+    --cta-bg-end: #f5576c;
+}
+
+.dark-theme {
+    --bg-color: #2c2f33;
+    --text-color: #e5e5e5;
+    --primary-color: #7289da;
+    --secondary-color: #99aab5;
+    --card-bg: #23272a;
+    --shadow: rgba(0, 0, 0, 0.4);
+    --hero-bg-start: #1c2a38;
+    --hero-bg-end: #333f4a;
+    --cta-bg-start: #4a3f4e;
+    --cta-bg-end: #2d262a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* --- Навігація та шапка --- */
+header {
+    background-color: var(--card-bg);
+    box-shadow: 0 2px 4px var(--shadow);
+    padding: 1rem 0;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+nav a.active {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+nav a:hover {
+    background-color: var(--secondary-color);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* --- Hero Section --- */
 .hero-section {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, var(--hero-bg-start) 0%, var(--hero-bg-end) 100%);
     color: white;
     padding: 4rem 0;
     text-align: center;
-    margin: -20px -20px 3rem -20px;
-    border-radius: 0 0 20px 20px;
+    margin-top: 2rem;
+    border-radius: 10px;
 }
 
 .hero-content h1 {
-    font-size: 3rem;
+    font-size: 3.5rem;
     margin-bottom: 1rem;
     font-weight: 700;
 }
 
 .hero-description {
-    font-size: 1.2rem;
-    margin-bottom: 2rem;
+    font-size: 1.25rem;
     opacity: 0.9;
 }
 
@@ -42,7 +121,7 @@
     opacity: 0.8;
 }
 
-/* Features Section */
+/* --- Features Section --- */
 .features-section {
     padding: 4rem 0;
 }
@@ -51,7 +130,7 @@
     text-align: center;
     font-size: 2.5rem;
     margin-bottom: 3rem;
-    color: #333;
+    color: var(--text-color);
 }
 
 .features-grid {
@@ -61,17 +140,17 @@
 }
 
 .feature-card {
-    background: white;
+    background: var(--card-bg);
     padding: 2rem;
     border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 5px 20px var(--shadow);
     text-align: center;
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .feature-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 10px 30px var(--shadow);
 }
 
 .feature-icon {
@@ -80,20 +159,20 @@
 }
 
 .feature-card h3 {
-    color: #333;
+    color: var(--text-color);
     margin-bottom: 1rem;
     font-size: 1.5rem;
 }
 
 .feature-card p {
-    color: #666;
+    color: var(--secondary-color);
     margin-bottom: 1.5rem;
     line-height: 1.6;
 }
 
-/* Technology Section */
+/* --- Technology Section --- */
 .technology-section {
-    background: #f8f9fa;
+    background-color: var(--bg-color);
     padding: 4rem 0;
     text-align: center;
 }
@@ -101,7 +180,7 @@
 .technology-section h2 {
     font-size: 2.5rem;
     margin-bottom: 3rem;
-    color: #333;
+    color: var(--text-color);
 }
 
 .tech-stack {
@@ -121,16 +200,17 @@
 
 .tech-item span {
     font-weight: 600;
-    color: #333;
+    color: var(--text-color);
 }
 
-/* CTA Section */
+/* --- CTA Section --- */
 .cta-section {
     padding: 4rem 0;
     text-align: center;
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    background: linear-gradient(135deg, var(--cta-bg-start) 0%, var(--cta-bg-end) 100%);
     color: white;
-    margin: 0 -20px;
+    margin-top: 2rem;
+    border-radius: 10px;
 }
 
 .cta-section h2 {
@@ -151,25 +231,29 @@
     flex-wrap: wrap;
 }
 
-.btn-primary {
-    background: #fff;
-    color: #f5576c;
+.btn {
+    display: inline-block;
     padding: 1rem 2rem;
     font-size: 1.1rem;
     font-weight: 600;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: transform 0.3s, background-color 0.3s, border-color 0.3s;
+}
+
+.btn-primary {
+    background: #fff;
+    color: var(--cta-bg-end);
 }
 
 .btn-secondary {
     background: transparent;
     color: #fff;
     border: 2px solid #fff;
-    padding: 1rem 2rem;
-    font-size: 1.1rem;
-    font-weight: 600;
 }
 
 .btn-primary:hover {
-    background: #f8f9fa;
+    background: var(--card-bg);
     transform: translateY(-2px);
 }
 
@@ -178,161 +262,10 @@
     transform: translateY(-2px);
 }
 
-/* Адаптивність */
-@media (max-width: 768px) {
-    .hero-content h1 {
-        font-size: 2rem;
-    }
-    
-    .stats {
-        gap: 1.5rem;
-    }
-    
-    .stat-number {
-        font-size: 2rem;
-    }
-    
-    .features-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .tech-stack {
-        gap: 1.5rem;
-    }
-    
-    .cta-buttons {
-        flex-direction: column;
-        align-items: center;
-    }
-    
-    .btn-primary,
-    .btn-secondary {
-        width: 200px;
-    }
-}
-
-/* Анімації */
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.feature-card {
-    animation: fadeInUp 0.6s ease-out;
-}
-
-.feature-card:nth-child(2) {
-    animation-delay: 0.2s;
-}
-
-.feature-card:nth-child(3) {
-    animation-delay: 0.4s;
-}
-
-/* Покращення навігації */
-nav {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    padding: 1rem;
-    border-radius: 10px;
-    margin: 0 auto;
-    max-width: 500px;
-}
-
-nav a {
-    font-weight: 600;
-    transition: all 0.3s ease;
-}
-
-nav a:hover {
-    transform: translateY(-2px);
-}
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Arial', sans-serif;
-    line-height: 1.6;
-    color: #333;
-    background-color: #f4f4f4;
-}
-
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-}
-
-header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    padding: 1rem 0;
-}
-
-nav {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    padding: 0.5rem 1rem;
-    border-radius: 5px;
-    transition: background-color 0.3s;
-}
-
-nav a:hover,
-nav a.active {
-    background-color: rgba(255, 255, 255, 0.2);
-}
-
+/* --- Footer --- */
 footer {
-    background: #333;
-    color: white;
-    text-align: center;
-    padding: 1rem 0;
-    margin-top: 2rem;
-}
-
-.btn {
-    display: inline-block;
-    background: #667eea;
-    color: white;
-    padding: 0.5rem 1rem;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: background-color 0.3s;
-}
-
-.btn:hover {
-    background: #5a67d8;
-}
-
-.back-btn {
-    display: inline-block;
-    margin-bottom: 1rem;
-    color: #667eea;
-    text-decoration: none;
-}
-
-.back-btn:hover {
-    text-decoration: underline;
-}
-/* Footer */
-footer {
-    background: #333;
-    color: white;
+    background-color: var(--text-color);
+    color: var(--bg-color);
     padding: 2rem 0;
     margin-top: 4rem;
 }
@@ -340,7 +273,7 @@ footer {
 .footer-content {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 1rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -354,22 +287,71 @@ footer {
 }
 
 .footer-links a {
-    color: #ccc;
+    color: var(--bg-color);
     text-decoration: none;
     transition: color 0.3s;
 }
 
 .footer-links a:hover {
-    color: #fff;
+    color: var(--primary-color);
 }
 
+/* --- Theme Changer --- */
+.theme-changer {
+    text-align: center;
+    padding: 2rem;
+    margin-top: 2rem;
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 4px 8px var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.theme-changer h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--text-color);
+}
+
+.theme-changer .btn {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+/* --- Адаптивність --- */
 @media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .stats {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .features-grid,
+    .tech-stack {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+    }
+
     .footer-content {
         flex-direction: column;
         text-align: center;
-    }
-    
-    .footer-links {
-        justify-content: center;
     }
 }
