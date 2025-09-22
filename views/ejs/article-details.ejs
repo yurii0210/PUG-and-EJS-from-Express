@@ -14,6 +14,14 @@
             <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Головна</a>
             <a href="/users" class="<%= currentPath === '/users' ? 'active' : '' %>">Користувачі</a>
             <a href="/articles" class="<%= currentPath === '/articles' ? 'active' : '' %>">Статті</a>
+
+            <% if (isAuthenticated) { %>
+                <a href="/profile" class="<%= currentPath === '/profile' ? 'active' : '' %>">Профіль</a>
+                <a href="/logout">Вийти</a>
+            <% } else { %>
+                <a href="/login" class="<%= currentPath === '/login' ? 'active' : '' %>">Вхід</a>
+                <a href="/register" class="<%= currentPath === '/register' ? 'active' : '' %>">Реєстрація</a>
+            <% } %>
         </nav>
     </header>
 

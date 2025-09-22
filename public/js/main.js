@@ -1,12 +1,12 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // --- Логіка зміни теми ---
+    // --- Робота з cookie ---
     const getCookie = (name) => {
         const value = `; ${document.cookie}`;
         const parts = value.split(`; ${name}=`);
         if (parts.length === 2) return parts.pop().split(';').shift();
     };
 
-    const setTheme = () => {
+    const setThemeFromCookie = () => {
         const theme = getCookie('user_theme');
         if (theme === 'dark') {
             document.body.classList.add('dark-theme');
@@ -16,27 +16,41 @@ document.addEventListener('DOMContentLoaded', function() {
     };
 
     // Встановлюємо тему при завантаженні сторінки
-    setTheme();
+    setThemeFromCookie();
 
-    // Додаємо обробники кліків для кнопок зміни теми
+    // --- Кнопки зміни теми ---
     const lightThemeBtn = document.querySelector('a[href="/set-theme/light"]');
     const darkThemeBtn = document.querySelector('a[href="/set-theme/dark"]');
 
+    const applyTheme = (theme) => {
+        if (theme === 'dark') {
+            document.body.classList.add('dark-theme');
+        } else {
+            document.body.classList.remove('dark-theme');
+        }
+    };
+
+    const changeTheme = async (theme) => {
+        try {
+            await fetch(`/set-theme/${theme}`);
+            applyTheme(theme);
+            console.log(`Тема змінена на: ${theme}`);
+        } catch (err) {
+            console.error('Помилка при зміні теми:', err);
+        }
+    };
+
     if (lightThemeBtn) {
-        lightThemeBtn.addEventListener('click', async (e) => {
+        lightThemeBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            await fetch('/set-theme/light');
-            console.log('Тема змінена на: light'); // Додано логування
-            setTheme();
+            changeTheme('light');
         });
     }
 
     if (darkThemeBtn) {
-        darkThemeBtn.addEventListener('click', async (e) => {
+        darkThemeBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            await fetch('/set-theme/dark');
-            console.log('Тема змінена на: dark'); // Додано логування
-            setTheme();
+            changeTheme('dark');
         });
     }
 
@@ -46,7 +60,7 @@ document.addEventListener('DOMContentLoaded', function() {
         rootMargin: '0px 0px -50px 0px'
     };
 
-    const observer = new IntersectionObserver(function(entries) {
+    const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.style.opacity = '1';
@@ -63,9 +77,9 @@ document.addEventListener('DOMContentLoaded', function() {
         observer.observe(el);
     });
 
-    // --- Логування кліків по кнопкам ---
+    // --- Логування кліків по кнопках ---
     document.querySelectorAll('.btn').forEach(btn => {
-        btn.addEventListener('click', function(e) {
+        btn.addEventListener('click', function() {
             console.log('Клік по кнопці:', this.textContent);
         });
     });
